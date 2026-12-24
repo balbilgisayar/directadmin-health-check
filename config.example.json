@@ -1,0 +1,57 @@
+{
+  "ssl": {
+    "warning_days": 14,
+    "critical_days": 3,
+    "timeout_seconds": 10,
+    "domains": [
+      "example.com",
+      "www.example.org",
+      {
+        "_comment": "Control panel with a self-signed certificate: check the expiry date only",
+        "host": "server.example.com",
+        "port": 2222,
+        "verify": false
+      },
+      {
+        "_comment": "Site behind a CDN: connect to the origin address, keep the hostname for SNI",
+        "host": "shop.example.net",
+        "address": "192.0.2.10",
+        "warning_days": 21
+      }
+    ]
+  },
+  "disk": {
+    "warning_percent": 80,
+    "critical_percent": 90,
+    "inode_warning_percent": 80,
+    "inode_critical_percent": 90,
+    "mounts": [
+      "/",
+      {
+        "path": "/path/to/backup-mount",
+        "require_mount": true,
+        "warning_percent": 85,
+        "critical_percent": 95
+      }
+    ]
+  },
+  "backups": {
+    "max_age_hours": 26,
+    "min_size_mb": 1,
+    "directories": [
+      {
+        "name": "admin-backups",
+        "path": "/path/to/admin_backups",
+        "patterns": ["*.tar.gz", "*.tar.zst"]
+      },
+      {
+        "name": "weekly-databases",
+        "path": "/path/to/database-dumps",
+        "patterns": ["*.sql.gz"],
+        "recursive": true,
+        "max_age_hours": 170,
+        "min_size_mb": 0.5
+      }
+    ]
+  }
+}

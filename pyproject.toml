@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "directadmin-health-check"
+description = "Read-only SSL, disk and backup health checks for DirectAdmin and multi-site hosting servers"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["directadmin", "hosting", "monitoring", "ssl", "backup", "cron"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/balbilgisayar/directadmin-health-check"
+
+[project.scripts]
+directadmin-health-check = "directadmin_health_check.cli:main"
+
+[tool.setuptools]
+packages = ["directadmin_health_check"]
+
+[tool.setuptools.dynamic]
+version = { attr = "directadmin_health_check.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
